@@ -1,670 +1,564 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DNAVe — Mobilidade que conecta oportunidades</title>
-  <meta name="description" content="Chegou a DNAVe: corridas de carro e moto, categorias Mulher, Pet, Rainbow, Neurodivergente, Mobilidade reduzida e outras, a aba Explorar com restaurantes e pontos turísticos por perto, compras no caminho e um motorista que também é empreendedor. Tudo num app só.">
-  <meta name="theme-color" content="#1A1B21">
-  <!-- Prévia antes do lançamento: buscadores não indexam. Remover no dia do lançamento. -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="DNAVe — Mobilidade que conecta oportunidades">
-  <meta property="og:description" content="Carro ou moto, categorias para cada jeito de se mover e a aba Explorar. Tudo num app só.">
-  <!-- A VALIDAR: og:image precisa de URL absoluta quando o domínio estiver definido. -->
-  <meta property="og:image" content="assets/img/poster-16x9.jpg">
-  <link rel="icon" href="assets/logo/simbolo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <!-- ?v=N nos arquivos que mudam: aumente o número a cada publicação, para o navegador não usar a cópia antiga -->
-  <link rel="stylesheet" href="assets/css/fx.css?v=2">
-  <script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNAVe: viaje do seu jeito</title>
+<meta name="description" content="Escolha a classe, o jeito de ser atendido e o motorista favorito. A DNAVe vem aí: deixe seu contato e saiba primeiro.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1A1B21">
+<meta property="og:title" content="DNAVe: viaje do seu jeito">
+<meta property="og:description" content="Escolha a classe, o jeito de ser atendido e o motorista favorito. A DNAVe vem aí: deixe seu contato e saiba primeiro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/montserrat-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-  <!-- Ícones (desenho próprio, traço 2 px). Usados com <svg><use href="#i-..."/></svg>. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M19 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M3 8h16a2 2 0 0 1 2 2v1h-4a2 2 0 0 0 0 4h4"/></symbol>
-      <symbol id="i-carro" viewBox="0 0 24 24"><path d="M5 17H4a1 1 0 0 1-1-1v-3.5L5.2 7.4A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1.4L21 12.5V16a1 1 0 0 1-1 1h-1"/><path d="M9 17h6M3.5 12h17"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
-      <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
-      <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5" cy="16" r="3"/><circle cx="19" cy="16" r="3"/><path d="m5 16 3.5-6h6L19 16"/><path d="m13 6 1.5 4M12 6h3M8.5 10H5"/></symbol>
-      <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
-      <symbol id="i-talheres" viewBox="0 0 24 24"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18"/><path d="M18 21V3c-2.2 1.4-3.5 4-3.5 7.5V14H18"/></symbol>
-      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
-      <symbol id="i-raio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-      <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
-      <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
-      <symbol id="i-pata" viewBox="0 0 24 24"><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10.5" r="2"/><path d="M12 11.5c-3 0-6 4.3-6 6.8a2.4 2.4 0 0 0 3.4 2.2 6.4 6.4 0 0 1 5.2 0 2.4 2.4 0 0 0 3.4-2.2c0-2.5-3-6.8-6-6.8z"/></symbol>
-      <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
-      <symbol id="i-mensagem" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></symbol>
-      <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
-      <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
-      <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 11v9h16v-9"/><path d="M3 7.5 5 4h14l2 3.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5z"/><path d="M10 20v-5h4v5"/></symbol>
-      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></symbol>
-      <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5.5 8h13l1 13h-15z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
-      <symbol id="i-cashback" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
-      <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-      <symbol id="i-pacote" viewBox="0 0 24 24"><path d="m21 7.5-9-4.5-9 4.5 9 4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/></symbol>
-      <symbol id="i-parceiro" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
-      <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
-      <symbol id="i-bomba" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
-      <symbol id="i-guincho" viewBox="0 0 24 24"><path d="M2 17V9h9v8M11 12h5l3 3v2h-1"/><path d="M2 9 8 3h2v3"/><circle cx="6" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M8 17h6"/></symbol>
-      <symbol id="i-capelo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v5"/></symbol>
-      <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
-      <symbol id="i-som" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
-      <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-      <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-      <symbol id="i-mulher" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M7.5 13V9a4.5 4.5 0 0 1 9 0v4"/><path d="M5.5 20.5a6.5 6.5 0 0 1 13 0"/></symbol>
-      <symbol id="i-cerebro" viewBox="0 0 24 24"><path d="M12 5.5A3 3 0 0 0 7 6.2a3 3 0 0 0-2.5 4 3.2 3.2 0 0 0 .2 5A3 3 0 0 0 8.5 19.4 2.8 2.8 0 0 0 12 19z"/><path d="M12 5.5A3 3 0 0 1 17 6.2a3 3 0 0 1 2.5 4 3.2 3.2 0 0 1-.2 5 3 3 0 0 1-3.8 4.2A2.8 2.8 0 0 1 12 19"/><path d="M7 6.2c.2 1.8 1.3 3 3 3.3M4.6 10.2c1.4.2 2.4 1 2.9 2.3M19.4 10.2c-1.6 0-2.8.8-3.4 2M15.5 19.4c-.4-1.5.1-2.8 1.4-3.6"/></symbol>
-      <symbol id="i-acesso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="7.3" r="1.2"/><path d="M7.8 10 12 10.9l4.2-.9M12 10.9v3.3L9.8 18M12 14.2l2.2 3.8"/></symbol>
-      <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4.5 9.5h11V15a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 11H17a2.5 2.5 0 0 1 0 5h-1.5M8 4v2.5M12 4v2.5"/></symbol>
-      <symbol id="i-farmacia" viewBox="0 0 24 24"><path d="M13.95 4.95 4.95 13.95a3.6 3.6 0 0 0 5.1 5.1l9-9a3.6 3.6 0 0 0-5.1-5.1z"/><path d="m9.45 9.45 5.1 5.1"/></symbol>
-    </defs>
-  </svg>
+<body class="pg-inicio">
 
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <div class="progresso" aria-hidden="true"><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-rota" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-capelo" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-volante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/><path d="M10 12H3.2"/><path d="M14 12h6.8"/></symbol>
+    <symbol id="i-megafone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-mulher" viewBox="0 0 24 24"><path d="M12 15v7"/><path d="M9 19h6"/><circle cx="12" cy="9" r="6"/></symbol>
+    <symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></symbol>
+    <symbol id="i-acessibilidade" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></symbol>
+    <symbol id="i-neuro" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol>
+    <symbol id="i-carro" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-poltrona" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+    <symbol id="i-coroa" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>    <symbol id="i-pet" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-recibo" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+    <symbol id="i-chama" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-combustivel" viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-repetir" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-bandeira" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-loja" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+    <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-formulario" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-aprovado" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sirene" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></symbol>
+    <symbol id="seta-dnave" viewBox="0 0 925 902"><path d="M0 0 925 410 0 902 200 435Z"/></symbol>
+    <symbol id="seta-simbolo" viewBox="476 26 92 104"><path transform="matrix(1,0,0,-1,565.92837,128.12848)" d="M0 0-44.618 21.78C-45.083 22.019-45.644 22.016-46.118 21.775L-88.363 .327C-88.499 .255-88.662 .388-88.609 .538-76.164 35.084-62.989 68.401-49.082 100.488-48.953 100.789-48.541 100.8-48.396 100.506L.658 .67C.864 .252 .429-.207 0 0"/></symbol>
+    <linearGradient id="luz-confete" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DD"/><stop offset=".38" stop-color="#FFC95A"/><stop offset="1" stop-color="#E99E09"/></linearGradient>
+    <linearGradient id="luz-confete-clara" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE7B8"/></linearGradient>
+    <linearGradient id="traco-neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2A8"/><stop offset=".5" stop-color="#E99E09"/><stop offset="1" stop-color="#FFF1D6"/></linearGradient>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-medalha" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></symbol>
+    <symbol id="i-predio" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-tela" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-aperto" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+    <symbol id="i-brasao" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  </defs>
+</svg>
 
-  <header class="topo" id="topo">
-    <div class="wrap topo__in">
-      <a class="topo__marca" href="#inicio">
-        <img src="assets/logo/dnave-claro.svg" alt="DNAVe, voltar ao início" width="128" height="35">
-      </a>
-      <nav class="topo__nav" id="menu" aria-label="Principal">
-        <ul>
-          <li><a href="#modalidades">Modalidades</a></li>
-          <li><a href="#categorias">Categorias</a></li>
-          <li><a href="#acessibilidade">Acessibilidade</a></li>
-          <li><a href="#explorar">Explorar</a></li>
-          <li><a href="#passageiro">Compre no caminho</a></li>
-          <li><a href="#motorista">Motorista</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--ambar btn--sm topo__cta" href="#baixe">Baixe o app</a>
-      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu">
-        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
-        <span class="sr">Abrir menu</span>
-      </button>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" data-topo>
+  <div class="envelope topo__barra">
+    <a class="topo__logo" href="index.html" aria-label="DNAVe, página inicial">
+      <img src="img/logo/dnave-r-branco.svg" alt="DNAVe Mobilidade Urbana" width="132" height="35">
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="index.html" aria-current="page">Viajar</a>
+      <a href="motorista.html">Dirigir</a>
+      <a href="torcedor.html">Clube Torcedor</a>
+      <a href="cidades.html">Para cidades</a>
+      <a href="anuncie.html">Anuncie</a>
+    </nav>
+    <a class="botao botao--primario botao--p topo__cta" href="#cadastro">Quero ser avisado</a>
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu" data-menu>
+      <svg class="ic"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+  <div class="menu-movel" id="menu-movel" hidden>
+    <nav aria-label="Principal">
+      <a href="index.html" aria-current="page">Viajar</a>
+      <a href="motorista.html">Dirigir</a>
+      <a href="torcedor.html">Clube Torcedor</a>
+      <a href="cidades.html">Para cidades</a>
+      <a href="anuncie.html">Anuncie</a>
+    </nav>
+    <a class="botao botao--primario" href="#cadastro">Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="heroi heroi--inicio" id="inicio">
+  <div class="rota-deco" data-rota="0,.9 .34,.9 .34,.8 .47,.8" data-rota-seta aria-hidden="true"></div>
+  <div class="heroi__fundo" aria-hidden="true"><div class="heroi__mapa mapa-fundo"></div></div>
+
+  <div class="envelope heroi__grade">
+    <div class="heroi__texto">
+      <p class="selo" data-revelar>EM BREVE</p>
+      <h1 class="manchete">
+        <span class="manchete__linha" data-revelar>Viaje</span>
+        <span class="manchete__linha manchete__linha--ambar" data-revelar>do seu jeito.</span>
+      </h1>
+      <p class="lead" data-revelar>Você escolhe a classe, o jeito de ser atendido e o motorista que quer chamar de novo. A DNAVe chega em breve. Deixe seu WhatsApp e saiba primeiro.</p>
+      <div class="acoes" data-revelar>
+        <a class="botao botao--primario botao--g" href="#cadastro" data-cta-heroi>Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+        <a class="botao botao--contorno botao--g botao--simples" href="motorista.html">Quero dirigir</a>
+      </div>
     </div>
-  </header>
 
-  <main id="conteudo" tabindex="-1">
-
-    <!-- 1. HERO: palco 3D com a tela nova do app (Figma "Tela de escolha da categoria") -->
-    <section class="hero hero--3d tema-escuro" id="inicio" aria-labelledby="hero-titulo" data-luz>
-      <div class="pista" aria-hidden="true"><div class="pista__grade"></div></div>
-      <div class="wrap hero__grid">
-        <div class="hero__texto">
-          <p class="sobre">Chegou a <span class="marca">DNAVe</span></p>
-          <h1 id="hero-titulo"><span class="hero__marca">DNAVe —</span> Mobilidade que conecta <em>oportunidades.</em></h1>
-          <p class="hero__lead">Carro ou moto. Categorias para cada jeito de se mover. Restaurantes e passeios por perto na aba Explorar. Compras no caminho e um motorista que também é empreendedor. Tudo num app só.</p>
-          <div class="acoes">
-            <a class="btn btn--ambar" href="#baixe">
-              <svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>
-              Baixe o app
-            </a>
-            <a class="btn btn--contorno" href="#motorista">
-              Motorista? Cadastre-se
-              <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- O palco gira com o ponteiro (fx.js). As peças ficam em profundidades diferentes (translateZ). -->
-        <div class="palco" data-palco>
-          <div class="palco__cena">
-            <div class="palco__brilho" aria-hidden="true"></div>
-            <svg class="palco__rota" viewBox="0 0 600 660" preserveAspectRatio="none" aria-hidden="true"><path d="M50 440C60 250 240 60 400 70S560 130 574 190" vector-effect="non-scaling-stroke"/></svg>
-            <span class="flut pino pino--a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.8" fill="#1A1B21"/></svg></span>
-            <span class="flut pino pino--b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.8" fill="#1A1B21"/></svg></span>
-            <span class="flut ficha ficha--d" aria-hidden="true"><svg class="ic"><use href="#i-pata"/></svg></span>
-            <span class="flut ficha ficha--b" aria-hidden="true"><svg class="ic"><use href="#i-acesso"/></svg></span>
-
-            <div class="fone">
-              <div class="fone__tela">
-                <div class="app" role="group" aria-label="Demonstração da tela Escolha uma viagem, do app DNAVe" data-validar="Tela do app: tempos de exemplo, sem valores">
-                  <div class="app-mapa" aria-hidden="true">
-                    <img src="assets/app/mapa.svg" alt="" width="390" height="390">
-                    <svg class="app-rota" viewBox="0 0 390 390" aria-hidden="true"><circle class="app-nave" r="9" fill="#F0F0F0" stroke="#E99E09" stroke-width="4"><animateMotion dur="2.4s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1" path="M92 300C130.667 260 166.667 235 200 225C233.333 215 266.667 180 300 120"/></circle></svg>
-                  </div>
-                  <span class="app-voltar" aria-hidden="true"><img src="assets/app/seta-voltar.svg" alt="" width="22" height="22"></span>
-                  <div class="app-painel">
-                    <i class="app-alca" aria-hidden="true"></i>
-                    <p class="app-titulo">Escolha uma viagem</p>
-                    <div class="app-lista">
-                      <p class="app-secao">Mais pedidas</p>
-                      <button class="linha" type="button" aria-pressed="true" data-cat="Econômico">
-                        <img class="linha__ic" src="assets/app/v-economico.png" alt="" width="84" height="58">
-                        <span class="linha__txt"><b>Econômico</b><span>3 min de distância</span><small>Viagens de baixo custo</small></span>
-                      </button>
-                      <button class="linha" type="button" aria-pressed="false" data-cat="Convencional">
-                        <img class="linha__ic" src="assets/app/v-convencional.png" alt="" width="84" height="58">
-                        <span class="linha__txt"><b>Convencional</b><span>4 min de distância</span><small>Custo e veículos padrão</small></span>
-                      </button>
-                      <button class="linha" type="button" aria-pressed="false" data-cat="Moto">
-                        <img class="linha__ic" src="assets/app/v-moto.png" alt="" width="84" height="58">
-                        <span class="linha__txt"><b>Moto</b><span>2 min de distância</span><small>Viagens de moto</small></span>
-                      </button>
-                      <button class="linha" type="button" aria-pressed="false" data-cat="Premium">
-                        <img class="linha__ic" src="assets/app/v-premium.png" alt="" width="84" height="58">
-                        <span class="linha__txt"><b>Premium</b><span>6 min de distância</span><small>Motoristas e veículos executivos</small></span>
-                      </button>
-                      <div class="app-mais" hidden>
-                        <p class="app-secao">Categorias especiais</p>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Mulher">
-                          <img class="linha__ic" src="assets/app/v-mulher.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Mulher</b><span>5 min de distância</span><small>Passageiras e motoristas mulheres</small></span>
-                        </button>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Rainbow">
-                          <img class="linha__ic" src="assets/app/v-rainbow.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Rainbow</b><span>5 min de distância</span><small>Para a comunidade LGBTQIA+</small></span>
-                        </button>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Neurodivergente">
-                          <span class="linha__ic linha__ic--selo"><i><svg class="ic" aria-hidden="true"><use href="#i-cerebro"/></svg></i></span>
-                          <span class="linha__txt"><b>Neurodivergente</b><span>7 min de distância</span><small>Motoristas preparados para passageiros neurodivergentes</small></span>
-                        </button>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Mobilidade reduzida">
-                          <img class="linha__ic" src="assets/app/v-mobilidade.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Mobilidade reduzida</b><span>8 min de distância</span><small>Veículos adaptados para mobilidade reduzida</small></span>
-                        </button>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Pet">
-                          <img class="linha__ic" src="assets/app/v-pet.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Pet</b><span>4 min de distância</span><small>Viaje com seu animal de estimação</small></span>
-                        </button>
-                        <p class="app-secao">Outras opções</p>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Só quero Elétrico">
-                          <img class="linha__ic" src="assets/app/v-eletrico.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Só quero Elétrico</b><span>6 min de distância</span><small>Veículos 100% elétricos</small></span>
-                        </button>
-                        <p class="app-secao">Entregas</p>
-                        <button class="linha" type="button" aria-pressed="false" data-cat="Moto Entrega">
-                          <img class="linha__ic" src="assets/app/v-entrega.png" alt="" width="84" height="58" loading="lazy">
-                          <span class="linha__txt"><b>Moto Entrega</b><span>3 min de distância</span><small>Envie ou receba encomendas</small></span>
-                        </button>
-                        <p class="app-outras">Entre outras categorias.</p>
-                      </div>
-                      <div class="app-acao">
-                        <button class="app-vermais" type="button" aria-expanded="false">
-                          <span>Ver mais categorias (7)</span>
-                          <img src="assets/app/seta.svg" alt="" width="18" height="18">
-                        </button>
-                      </div>
-                    </div>
-                    <div class="app-rodape">
-                      <button class="app-confirmar" type="button" aria-live="polite">Confirmar Econômico</button>
-                    </div>
-                  </div>
+    <div class="capa" data-paralaxe>
+      <figure class="capa__foto">
+        <img src="img/fotos/passageira.webp" alt="Passageira no banco de trás do carro, olhando pela janela ao entardecer" width="1000" height="1280" fetchpriority="high">
+      </figure>
+      <div class="capa__celular aparelho">
+        <div class="celular celular--mockup celular--reto"><span class="mockup__ilha"></span>
+          <div class="tela" role="img" aria-label="Tela do app DNAVe com a escolha da viagem: Classe Econômica, Conforto Plus e Primeira Classe">
+            <div class="tela__in" aria-hidden="true">
+              <div class="tl-hora"><b>9:41</b><i></i></div>
+              <div class="tl-mapa">
+                <svg viewBox="0 0 390 380" preserveAspectRatio="xMidYMid slice">
+                  <rect width="390" height="380" fill="#17181D"/>
+                  <rect x="214" y="44" width="190" height="206" rx="26" fill="#1C281C"/>
+                  <g stroke="#25272E">
+                    <path d="M0 74h390" stroke-width="15"/>
+                    <path d="M0 190h390" stroke-width="7"/>
+                    <path d="M0 312h390" stroke-width="11"/>
+                    <path d="M22 0v380" stroke-width="11"/>
+                    <path d="M109 0v380" stroke-width="9"/>
+                    <path d="M200 0v380" stroke-width="11"/>
+                    <path d="M282 0v380" stroke-width="7"/>
+                    <path d="M370 0v380" stroke-width="11"/>
+                  </g>
+                  <path class="tl-rota tl-rota--brilho" d="M72 190v63h228v-33"/>
+                  <path class="tl-rota" d="M72 190v63h228v-33" pathLength="1"/>
+                  <path d="M72 150a12 12 0 0 1 12 12c0 8.5-12 20-12 20s-12-11.5-12-20a12 12 0 0 1 12-12z" fill="#D9DBE0"/><circle cx="72" cy="162" r="4.6" fill="#1A1B21"/>
+                  <g class="tl-destino"><path d="M300 178a12 12 0 0 1 12 12c0 8.5-12 20-12 20s-12-11.5-12-20a12 12 0 0 1 12-12z" fill="#E99E09"/><circle cx="300" cy="190" r="4.6" fill="#1A1B21"/></g>
+                </svg>
+                <span class="tl-voltar"><svg class="ic"><use href="#i-voltar"/></svg></span>
+              </div>
+              <div class="tl-folha" data-ciclo="2600">
+                <span class="tl-alca"></span>
+                <p class="tl-titulo">Escolha a classe da viagem</p>
+                <div class="tl-campo"><span class="tl-bola"><svg class="ic"><use href="#i-pet"/></svg></span><span><small>Personalização</small><b>Sou Pet</b></span><svg class="ic tl-baixo"><use href="#i-chevron"/></svg></div>
+                <div class="tl-classe ativo" data-ciclo-item>
+                  <img src="img/classes/economica.webp" alt="" width="780" height="539">
+                  <span><b>Classe Econômica</b><small>Para o dia a dia</small></span><em>5 min</em>
                 </div>
+                <div class="tl-classe" data-ciclo-item>
+                  <img src="img/classes/conforto.webp" alt="" width="780" height="539">
+                  <span><b>Conforto Plus</b><small>Mais conforto</small></span><em>4 min</em>
+                </div>
+                <div class="tl-classe" data-ciclo-item>
+                  <img src="img/classes/primeira.webp" alt="" width="780" height="539">
+                  <span><b>Primeira Classe</b><small>Carros executivos</small></span><em>6 min</em>
+                </div>
+                <div class="tl-dupla">
+                  <div class="tl-campo"><svg class="ic"><use href="#i-carteira"/></svg><span><small>Pagamento</small><b>Pix</b></span><svg class="ic tl-baixo"><use href="#i-chevron"/></svg></div>
+                  <div class="tl-campo"><svg class="ic"><use href="#i-usuario"/></svg><span><small>Passageiro</small><b>Para mim</b></span><svg class="ic tl-baixo"><use href="#i-chevron"/></svg></div>
+                </div>
+                <span class="tl-botao">Continuar</span>
               </div>
             </div>
-
-            <!-- cartões que flutuam à frente do celular: escolhem a categoria na tela -->
-            <button class="flut cartao3d cartao3d--mulher" type="button" data-escolhe="Mulher" aria-label="Escolher a categoria Mulher na tela do app">
-              <img src="assets/app/v-mulher.png" alt="" width="84" height="58">
-              <span><small>Categoria</small><b>Mulher</b></span>
-            </button>
-            <button class="flut cartao3d cartao3d--mob" type="button" data-escolhe="Mobilidade reduzida" aria-label="Escolher a categoria Mobilidade reduzida na tela do app">
-              <img src="assets/app/v-mobilidade.png" alt="" width="84" height="58">
-              <span><small>Categoria</small><b>Mobilidade reduzida</b></span>
-            </button>
-            <button class="flut cartao3d cartao3d--pet" type="button" data-escolhe="Pet" aria-label="Escolher a categoria Pet na tela do app">
-              <img src="assets/app/v-pet.png" alt="" width="84" height="58">
-              <span><small>Categoria</small><b>Pet</b></span>
-            </button>
-            <span class="flut ficha ficha--a" aria-hidden="true"><svg class="ic"><use href="#i-cerebro"/></svg></span>
-            <span class="flut ficha ficha--c" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round">
-                <path d="M3 17.5a9 9 0 0 1 18 0" stroke="#E40303"/><path d="M4.6 17.5a7.4 7.4 0 0 1 14.8 0" stroke="#FF8C00"/>
-                <path d="M6.2 17.5a5.8 5.8 0 0 1 11.6 0" stroke="#FFED00"/><path d="M7.8 17.5a4.2 4.2 0 0 1 8.4 0" stroke="#008026"/>
-                <path d="M9.4 17.5a2.6 2.6 0 0 1 5.2 0" stroke="#004CFF"/>
-              </svg>
-            </span>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 1b. VÍDEO DE LANÇAMENTO -->
-    <section class="secao secao--filme tema-escuro" id="video" aria-labelledby="video-titulo" data-luz>
-      <div class="wrap">
-        <div class="cabeca cabeca--centro">
-          <p class="sobre">Vídeo de lançamento</p>
-          <h2 id="video-titulo">Tem novidade chegando na cidade.</h2>
-        </div>
-        <figure class="filme">
-          <div class="filme__quadro">
-            <video id="filme" class="filme__video" controls playsinline muted preload="none"
-                   poster="assets/img/poster-16x9.jpg"
-                   data-src-largo="assets/video/dnave-lancamento-16x9.mp4"
-                   data-src-alto="assets/video/dnave-lancamento-9x16.mp4"
-                   data-poster-largo="assets/img/poster-16x9.jpg"
-                   data-poster-alto="assets/img/poster-9x16.jpg"
-                   aria-describedby="filme-legenda">
-              <source src="assets/video/dnave-lancamento-16x9.mp4" type="video/mp4">
-              <track kind="captions" src="assets/video/dnave-lancamento.vtt" srclang="pt-BR" label="Português" default>
-              Seu navegador não reproduz vídeo. <a href="assets/video/dnave-lancamento-16x9.mp4">Baixe o vídeo de lançamento</a>.
-            </video>
-            <button class="filme__som" type="button" hidden>
-              <svg class="ic" aria-hidden="true"><use href="#i-som"/></svg>
-              Assistir com som
-            </button>
-          </div>
-          <figcaption id="filme-legenda" class="filme__nota">
-            Vídeo de lançamento da DNAVe, 1 min 50 s, com legenda em português.
-          </figcaption>
-          <details class="transcricao">
-            <summary>Ler a transcrição do vídeo</summary>
-            <div class="transcricao__texto">
-              <p>Ó, presta atenção, que tem novidade chegando na cidade. Chegou a DNAVe! E não, não é só mais um app de corrida.</p>
-              <p>Na DNAVe, você vai de carro ou de moto. No econômico, no convencional ou no premium. Do jeito que cabe no seu dia.</p>
-              <p>Aqui, cada pessoa tem seu jeito de se mover. Prefere motorista mulher? Escolha a categoria Mulher, com motorista verificada e viagem compartilhada. Vai levar o pet? Escolha a categoria Pet. Seu melhor amigo também vai.</p>
-              <p>E tem a categoria Neurodivergente, a categoria Mobilidade reduzida, entre outras. Tudo dentro da DNAVe. Viagem em silêncio, comunicação objetiva, menos estímulos, acompanhante, cão-guia: você ajusta tudo nas suas preferências de acessibilidade e atendimento.</p>
-              <p>E olha que legal: aqui o motorista também é empreendedor. Ele tem a própria loja no app. Esqueceu alguma coisa? Escaneia o QR Code no banco e compra no caminho. E ainda volta cashback pra você. Tem um negócio? Ele também vende e entrega pela DNAVe.</p>
-              <p>Motorista, essa parte é pra você: você escolhe onde roda, faz corrida, faz entrega, vende na sua loja e tem benefício com parceiros: lava-jato, oficina, posto e guincho. É mais oportunidade a cada corrida.</p>
-              <p>E quem dirige com a gente se prepara na DNAVe Academy, com formação em atendimento e acessibilidade. Motorista preparado, viagem melhor.</p>
-              <p>É mobilidade, é inclusão, é oportunidade. É tudo num app só. Então já sabe: baixa a DNAVe, chama a sua primeira corrida e vem com a gente. E se você dirige, cadastra aí, que tem lugar pra você.</p>
-              <p>DNAVe. Mobilidade que conecta oportunidades.</p>
-            </div>
-          </details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 2. MODALIDADES -->
-    <section class="secao tema-claro" id="modalidades" aria-labelledby="mod-titulo">
-      <div class="wrap">
-        <div class="cabeca cabeca--com-foto">
-          <div>
-            <p class="sobre">Modalidades</p>
-            <h2 id="mod-titulo">Do jeito que cabe no seu dia.</h2>
-            <p class="cabeca__lead">De carro ou de moto. Você escolhe como quer ir.</p>
-          </div>
-          <img class="cabeca__foto" src="assets/img/carro.jpg" width="1400" height="934" loading="lazy"
-               alt="Carro preto com a marca DNAVe na porta e grafismos brancos na lateral.">
-        </div>
-
-        <ul class="modalidades" data-validar="Modalidades ativas em cada cidade de lançamento">
-          <li class="modalidade" data-tilt>
-            <img class="modalidade__v salta" src="assets/app/v-economico.png" alt="" width="168" height="116" loading="lazy">
-            <h3>Econômico</h3>
-            <p>Para o dia a dia, com foco em economia.</p>
-          </li>
-          <li class="modalidade" data-tilt>
-            <img class="modalidade__v salta" src="assets/app/v-convencional.png" alt="" width="168" height="116" loading="lazy">
-            <h3>Convencional</h3>
-            <p>Corridas regulares para ir e vir pela cidade.</p>
-          </li>
-          <li class="modalidade" data-tilt>
-            <img class="modalidade__v salta" src="assets/app/v-premium.png" alt="" width="168" height="116" loading="lazy">
-            <h3>Premium</h3>
-            <p>Viagem com padrão diferenciado.</p>
-          </li>
-          <li class="modalidade" data-tilt>
-            <img class="modalidade__v salta" src="assets/app/v-moto.png" alt="" width="168" height="116" loading="lazy">
-            <h3>Moto</h3>
-            <p>Viagem individual de motocicleta.</p>
-          </li>
-        </ul>
-        <p class="rodape-nota">A oferta de cada modalidade pode variar de cidade para cidade.</p>
-      </div>
-    </section>
-
-    <!-- 3. CATEGORIAS ESPECIAIS -->
-    <section class="secao tema-escuro" id="categorias" aria-labelledby="cat-titulo" data-luz>
-      <div class="wrap">
-        <div class="cabeca">
-          <p class="sobre">Categorias especiais</p>
-          <h2 id="cat-titulo">Cada pessoa tem seu jeito de se mover.</h2>
-          <p class="cabeca__lead">Escolha a categoria que combina com a sua viagem.</p>
-        </div>
-
-        <ul class="categorias">
-          <li class="categoria" data-tilt data-validar="Categoria Mulher ativa no lançamento">
-            <img class="categoria__foto" src="assets/img/mulher.jpg" width="800" height="1200" loading="lazy"
-                 alt="Motorista mulher sorrindo ao volante do carro.">
-            <img class="categoria__v salta" src="assets/app/v-mulher.png" alt="" width="150" height="104" loading="lazy">
-            <div class="categoria__corpo">
-              <h3>Categoria Mulher</h3>
-              <p class="categoria__slogan">Mais escolha para o seu caminho.</p>
-              <p>Corridas de passageiras com motoristas mulheres.</p>
-              <ul class="itens">
-                <li><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg>Motorista verificada</li>
-                <li><svg class="ic" aria-hidden="true"><use href="#i-compartilhar"/></svg>Compartilhamento da viagem</li>
-                <li><svg class="ic" aria-hidden="true"><use href="#i-coracao"/></svg>Contatos de confiança</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="categoria" data-tilt data-validar="Categoria Pet ativa no lançamento">
-            <img class="categoria__foto" src="assets/img/pet.jpg" width="800" height="1200" loading="lazy"
-                 alt="Mulher sorrindo no banco do carro, abraçada ao seu cachorro.">
-            <img class="categoria__v salta" src="assets/app/v-pet.png" alt="" width="150" height="104" loading="lazy">
-            <div class="categoria__corpo">
-              <h3>Categoria Pet</h3>
-              <p class="categoria__slogan">Seu melhor amigo também vai.</p>
-              <p>Para quem viaja com o pet, com motoristas preparados para receber vocês dois.</p>
-            </div>
-          </li>
-
-          <li class="categoria" data-tilt data-validar="Categoria Neurodivergente ativa no lançamento">
-            <img class="categoria__foto" src="assets/img/neurodivergente.jpg" width="1280" height="960" loading="lazy"
-                 alt="Rapaz de fone de ouvido no banco de trás do carro, sorrindo e olhando pela janela.">
-            <span class="categoria__v categoria__v--selo salta" aria-hidden="true"><svg class="ic"><use href="#i-cerebro"/></svg></span>
-            <div class="categoria__corpo">
-              <h3>Categoria Neurodivergente</h3>
-              <p>Para pessoas neurodivergentes, com uma viagem no seu ritmo: menos estímulos, comunicação objetiva e silêncio, se você preferir.</p>
-              <a class="link-seta" href="#acessibilidade">Ver as preferências <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-            </div>
-          </li>
-
-          <li class="categoria" data-tilt data-validar="Categoria Mobilidade reduzida ativa no lançamento">
-            <img class="categoria__foto" src="assets/img/inclusiva.jpg" width="1280" height="720" loading="lazy"
-                 alt="Para-brisa de um carro com o símbolo internacional de acessibilidade.">
-            <img class="categoria__v salta" src="assets/app/v-mobilidade.png" alt="" width="150" height="104" loading="lazy">
-            <div class="categoria__corpo">
-              <h3>Categoria Mobilidade reduzida</h3>
-              <p>Para pessoas com deficiência ou mobilidade reduzida e para quem precisa de um cuidado a mais.</p>
-              <a class="link-seta" href="#acessibilidade">Ver as preferências <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-            </div>
-          </li>
-
-          <li class="categoria categoria--rainbow" data-tilt data-validar="Categoria Rainbow: detalhes da categoria e texto">
-            <div class="categoria__arco" aria-hidden="true">
-              <img src="assets/logo/simbolo.svg" alt="" width="88" height="88">
-            </div>
-            <img class="categoria__v salta" src="assets/app/v-rainbow.png" alt="" width="150" height="104" loading="lazy">
-            <div class="categoria__corpo">
-              <h3>Categoria Rainbow</h3>
-              <p class="selo selo--novo">Nova categoria</p>
-              <p>Para a comunidade LGBTQIA+. Respeito e acolhimento em cada corrida, para você ir e vir sendo quem você é.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4. PREFERÊNCIAS DE ACESSIBILIDADE E ATENDIMENTO -->
-    <section class="secao tema-claro" id="acessibilidade" aria-labelledby="ace-titulo">
-      <div class="wrap duas-colunas">
-        <div>
-          <p class="sobre">Acessibilidade</p>
-          <h2 id="ace-titulo">Preferências de acessibilidade e atendimento</h2>
-          <p class="cabeca__lead">No seu perfil, em <strong>Acessibilidade e atendimento</strong>, você conta como prefere viajar. Tudo é opcional.</p>
-
-          <ul class="preferencias" data-validar="Preferências ativas no lançamento">
-            <li>
-              <span class="preferencias__ic"><svg class="ic" aria-hidden="true"><use href="#i-silencio"/></svg></span>
-              <div><h3>Viagem em silêncio</h3><p>Sem conversa durante a corrida, se você preferir.</p></div>
-            </li>
-            <li>
-              <span class="preferencias__ic"><svg class="ic" aria-hidden="true"><use href="#i-mensagem"/></svg></span>
-              <div><h3>Comunicação objetiva</h3><p>Informações claras e dadas com antecedência.</p></div>
-            </li>
-            <li>
-              <span class="preferencias__ic"><svg class="ic" aria-hidden="true"><use href="#i-lua"/></svg></span>
-              <div><h3>Menos estímulos</h3><p>Uma viagem com menos estímulos sensoriais.</p></div>
-            </li>
-            <li>
-              <span class="preferencias__ic"><svg class="ic" aria-hidden="true"><use href="#i-pessoas"/></svg></span>
-              <div><h3>Acompanhante</h3><p>Avise que vai viajar com alguém do seu lado.</p></div>
-            </li>
-            <li>
-              <span class="preferencias__ic"><svg class="ic" aria-hidden="true"><use href="#i-pata"/></svg></span>
-              <div><h3>Cão-guia</h3><p>Seu cão-guia viaja com você.</p></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="demo">
-        <div class="celular celular--novo" data-tilt="suave" data-validar="Tela do app: exemplo das preferências">
-          <div class="celular__tela" role="group" aria-label="Demonstração: preferências de acessibilidade e atendimento no app DNAVe. Ligue e desligue as chaves.">
-            <div class="app__barra" aria-hidden="true"><span>9:41</span></div>
-            <p class="app__voltar" aria-hidden="true">‹ Perfil</p>
-            <p class="app__titulo">Acessibilidade e atendimento</p>
-            <p class="app__sub">Conte como você prefere viajar</p>
-            <ul class="app__lista" data-chaves>
-              <li><span id="pref-0">Viagem em silêncio</span><button class="chave" type="button" role="switch" aria-checked="true" aria-labelledby="pref-0"></button></li>
-              <li><span id="pref-1">Comunicação objetiva</span><button class="chave" type="button" role="switch" aria-checked="true" aria-labelledby="pref-1"></button></li>
-              <li><span id="pref-2">Menos estímulos</span><button class="chave" type="button" role="switch" aria-checked="false" aria-labelledby="pref-2"></button></li>
-              <li><span id="pref-3">Vou com acompanhante</span><button class="chave" type="button" role="switch" aria-checked="false" aria-labelledby="pref-3"></button></li>
-              <li><span id="pref-4">Vou com cão-guia</span><button class="chave" type="button" role="switch" aria-checked="false" aria-labelledby="pref-4"></button></li>
-            </ul>
-            <p class="app__botao" aria-hidden="true">Salvar preferências</p>
-          </div>
-        </div>
-        <p class="demo__dica">Toque nas chaves para testar.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ABA EXPLORAR -->
-    <section class="secao tema-escuro" id="explorar" aria-labelledby="exp-titulo" data-luz>
-      <div class="wrap duas-colunas">
-        <div>
-          <p class="sobre">Aba Explorar <span class="selo selo--novo">Novo</span></p>
-          <h2 id="exp-titulo">Descubra o que tem de bom perto de você.</h2>
-          <p class="cabeca__lead">Na aba Explorar, você encontra restaurantes e pontos turísticos por perto, com a avaliação do Google atualizada em tempo real.</p>
-
-          <ul class="passos">
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-talheres"/></svg></span>
-              <div><h3>Restaurantes</h3><p>Onde comer perto de onde você está.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span>
-              <div><h3>Pontos turísticos</h3><p>Passeios e lugares para conhecer na cidade.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-raio"/></svg></span>
-              <div><h3>Você escolhe a distância</h3><p>Troque a faixa de distância e veja o que fica mais perto ou mais longe.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></span>
-              <div><h3>Avaliação do Google</h3><p>A nota de cada lugar, atualizada em tempo real.</p></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="demo">
-        <div class="celular celular--novo" data-tilt="suave" data-validar="Distâncias, lugares e notas da tela são exemplos">
-          <div class="celular__tela" role="group" aria-label="Demonstração da aba Explorar do app DNAVe. Mova o controle para escolher a distância.">
-            <div class="app__barra" aria-hidden="true"><span>9:41</span></div>
-            <p class="app__titulo">Explorar</p>
-            <p class="app__sub">Lugares perto de você</p>
-            <div class="raio">
-              <label for="raio-km">Qual km você quer? <output id="raio-saida" for="raio-km">até 3 km</output></label>
-              <input id="raio-km" type="range" min="1" max="10" step="1" value="3">
-            </div>
-            <!-- pinos: --x e --y em px a partir do centro; a distância do centro acompanha o km do lugar -->
-            <div class="radar" aria-hidden="true">
-              <i class="radar__circ"></i>
-              <i class="radar__eu"></i>
-              <span class="radar__pino" data-km="0.8" style="--x: 8px; --y: -6px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-              <span class="radar__pino" data-km="1.6" style="--x: -18px; --y: 10px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-              <span class="radar__pino" data-km="2.4" style="--x: 26px; --y: 16px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-              <span class="radar__pino" data-km="3.5" style="--x: -40px; --y: -22px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-              <span class="radar__pino" data-km="5.2" style="--x: 62px; --y: -20px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-              <span class="radar__pino" data-km="7.8" style="--x: -92px; --y: 30px"><svg viewBox="0 0 24 24"><path d="M12 22s-7.5-6.4-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.6 12 22 12 22z"/></svg></span>
-            </div>
-            <ul class="app__lugares" aria-live="polite">
-              <li data-km="0.8"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-talheres"/></svg></span><span><b>Cantina da Praça</b><small>Restaurante · 0,8 km</small></span><em>★ 4,7<small>Google</small></em></li>
-              <li data-km="1.6"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-cafe"/></svg></span><span><b>Café do Mirante</b><small>Café · 1,6 km</small></span><em>★ 4,8<small>Google</small></em></li>
-              <li data-km="2.4"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-sacola"/></svg></span><span><b>Mercado Central</b><small>Mercado · 2,4 km</small></span><em>★ 4,6<small>Google</small></em></li>
-              <li data-km="3.5"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span><span><b>Padaria Pão Quente</b><small>Padaria · 3,5 km</small></span><em>★ 4,5<small>Google</small></em></li>
-              <li data-km="5.2"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span><span><b>Mirante da Cidade</b><small>Ponto turístico · 5,2 km</small></span><em>★ 4,9<small>Google</small></em></li>
-              <li data-km="7.8"><span class="app__foto"><svg class="ic" aria-hidden="true"><use href="#i-farmacia"/></svg></span><span><b>Farmácia Vida</b><small>Farmácia · 7,8 km</small></span><em>★ 4,4<small>Google</small></em></li>
-            </ul>
-            <p class="app__aovivo"><i></i>Notas do Google atualizadas agora</p>
-          </div>
-        </div>
-        <p class="demo__dica">Arraste o controle para mudar a distância.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. PASSAGEIRO E COMÉRCIO LOCAL -->
-    <section class="secao secao--emenda tema-escuro" id="passageiro" aria-labelledby="pas-titulo" data-luz>
-      <div class="wrap duas-colunas duas-colunas--foto">
-        <div>
-          <p class="sobre">Para o passageiro</p>
-          <h2 id="pas-titulo">Esqueceu alguma coisa? Compre no caminho.</h2>
-          <p class="cabeca__lead">Aqui o motorista também é empreendedor e tem a própria loja no app.</p>
-
-          <ol class="passos" data-validar="Loja do motorista, QR Code e cashback ativos (sem mostrar valores)">
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span>
-              <div><h3>Loja do motorista</h3><p>Cada motorista pode ter a sua vitrine no app.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span>
-              <div><h3>QR Code no banco</h3><p>Escaneie o código no encosto do banco da frente.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-sacola"/></svg></span>
-              <div><h3>Compra no caminho</h3><p>Escolha o produto e receba ali mesmo, durante a corrida.</p></div>
-            </li>
-            <li>
-              <span class="passos__ic"><svg class="ic" aria-hidden="true"><use href="#i-cashback"/></svg></span>
-              <div><h3>Cashback</h3><p>E ainda volta cashback pra você.</p></div>
-            </li>
-          </ol>
-        </div>
-        <img class="foto-alta" src="assets/img/passageiro.jpg" width="900" height="1600" loading="lazy"
-             alt="Rapaz sorrindo enquanto usa o celular numa calçada iluminada à noite.">
-      </div>
-
-      <div class="wrap">
-        <div class="comercio" data-validar="Venda e entrega para o comércio local: como o negócio entra">
-          <img class="comercio__foto" src="assets/img/comercio.jpg" width="1200" height="676" loading="lazy"
-               alt="Sacola preta com a marca DNAVe apoiada num degrau da calçada.">
-          <div class="comercio__texto">
-            <p class="sobre sobre--escuro">Para o comércio local</p>
-            <h3>Tem um negócio? Seu negócio vende e entrega pela DNAVe.</h3>
-            <p>Sua loja no app, com a entrega feita por quem já está rodando pela cidade.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. MOTORISTA EMPREENDEDOR + DNAVE ACADEMY -->
-    <section class="secao tema-claro" id="motorista" aria-labelledby="mot-titulo">
-      <div class="wrap duas-colunas duas-colunas--foto duas-colunas--inverte">
-        <img class="foto-alta" src="assets/img/motorista.jpg" width="900" height="1200" loading="lazy"
-             alt="Motorista jovem sorrindo ao volante, visto pelo para-brisa do carro.">
-        <div>
-          <p class="sobre">Motorista empreendedor</p>
-          <h2 id="mot-titulo">Mais oportunidades a cada corrida.</h2>
-          <p class="cabeca__lead">Na DNAVe, quem dirige tem autonomia e mais de uma forma de fazer negócio.</p>
-
-          <ul class="recursos" data-validar="Recursos do motorista e parceiros ativos no lançamento">
-            <li>
-              <span class="recursos__ic"><svg class="ic" aria-hidden="true"><use href="#i-pino"/></svg></span>
-              <h3>Escolha a região</h3>
-              <p>Você define onde quer rodar.</p>
-            </li>
-            <li>
-              <span class="recursos__ic"><svg class="ic" aria-hidden="true"><use href="#i-pacote"/></svg></span>
-              <h3>Corrida e entrega</h3>
-              <p>Leve passageiros e faça entregas no mesmo app.</p>
-            </li>
-            <li>
-              <span class="recursos__ic"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span>
-              <h3>Loja própria</h3>
-              <p>Venda seus produtos para quem está no banco de trás.</p>
-            </li>
-            <li>
-              <span class="recursos__ic"><svg class="ic" aria-hidden="true"><use href="#i-parceiro"/></svg></span>
-              <h3>Benefícios com parceiros</h3>
-              <ul class="parceiros">
-                <li><svg class="ic" aria-hidden="true"><use href="#i-gota"/></svg>Lava-jato</li>
-                <li><svg class="ic" aria-hidden="true"><use href="#i-parceiro"/></svg>Oficina</li>
-                <li><svg class="ic" aria-hidden="true"><use href="#i-bomba"/></svg>Posto e eletroposto</li>
-                <li><svg class="ic" aria-hidden="true"><use href="#i-guincho"/></svg>Guincho 24h</li>
-              </ul>
-            </li>
-          </ul>
-
-          <div class="acoes" data-validar="Link de cadastro de motoristas">
-            <a class="btn btn--escuro" href="#" data-pendente="O cadastro de motoristas abre aqui no lançamento.">
-              Quero dirigir com a DNAVe
-              <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg>
-            </a>
-          </div>
-          <p class="aviso" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <div class="academy tema-escuro" data-validar="DNAVe Academy e trilhas disponíveis no lançamento">
-          <div class="academy__cabeca">
-            <span class="academy__ic"><svg class="ic" aria-hidden="true"><use href="#i-capelo"/></svg></span>
-            <div>
-              <p class="sobre"><span class="marca">DNAVe</span> Academy</p>
-              <h3>Preparar quem dirige é valorizar quem viaja.</h3>
-              <p>Formação para quem dirige com a DNAVe, com trilhas de aprendizagem e avaliações.</p>
-            </div>
-          </div>
-          <ul class="trilhas">
-            <li><h4>Atendimento ao passageiro</h4><p>Cordialidade, comunicação e ética.</p></li>
-            <li><h4>Acessibilidade</h4><p>Neurodiversidade, pessoas com deficiência e mobilidade reduzida.</p></li>
-            <li><h4>Atendimento às mulheres</h4><p>Segurança, prevenção de assédio e acolhimento.</p></li>
-            <li><h4>Transporte de pets</h4><p>Higiene, contenção e transporte responsável.</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 8. RODAPÉ COM AS LOJAS -->
-  <footer class="rodape tema-escuro" id="baixe" aria-labelledby="baixe-titulo" data-luz>
-    <div class="pista pista--rodape" aria-hidden="true"><div class="pista__grade"></div></div>
-    <div class="wrap rodape__cta">
-      <div>
-        <h2 id="baixe-titulo">Baixe a DNAVe e chame sua primeira corrida.</h2>
-        <p class="cabeca__lead">E se você dirige, cadastre-se: tem lugar pra você.</p>
-      </div>
-      <div class="lojas" data-validar="Links da App Store e do Google Play">
-        <a class="loja" href="#" data-pendente="O link da App Store entra aqui no lançamento.">
-          <svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>
-          <span><small>Baixe na</small> App Store</span>
-        </a>
-        <a class="loja" href="#" data-pendente="O link do Google Play entra aqui no lançamento.">
-          <svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg>
-          <span><small>Disponível no</small> Google Play</span>
-        </a>
-        <a class="btn btn--ambar" href="#motorista">Motorista? Cadastre-se</a>
-      </div>
-      <p class="aviso" role="status" aria-live="polite"></p>
+      <ul class="capa__avisos" aria-hidden="true">
+        <li class="vidro aviso aviso--1"><span class="check"><svg class="ic"><use href="#i-carro"/></svg></span>Sua classe</li>
+        <li class="vidro aviso aviso--2"><span class="check"><svg class="ic"><use href="#i-check"/></svg></span>Seu jeito de ser atendido</li>
+        <li class="vidro aviso aviso--3"><span class="check"><svg class="ic"><use href="#i-coracao"/></svg></span>Seu motorista favorito</li>
+      </ul>
+      <svg class="confete confete--1" aria-hidden="true"><use href="#seta-simbolo"/></svg>
+      <svg class="confete confete--2" aria-hidden="true"><use href="#seta-simbolo"/></svg>
+      <p class="legenda capa__legenda">Tela ilustrativa do app.</p>
     </div>
-
-    <div class="wrap rodape__base">
-      <img src="assets/logo/dnave-claro.svg" alt="DNAVe" width="146" height="40" loading="lazy">
-      <p class="rodape__assinatura">DNAVe — Mobilidade que conecta oportunidades.</p>
-      <nav aria-label="Rodapé">
-        <ul>
-          <li><a href="#modalidades">Modalidades</a></li>
-          <li><a href="#categorias">Categorias</a></li>
-          <li><a href="#acessibilidade">Acessibilidade</a></li>
-          <li><a href="#explorar">Explorar</a></li>
-          <li><a href="#motorista">Motorista</a></li>
-        </ul>
-      </nav>
-      <p class="rodape__copy">© 2026 DNAVe. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <div class="revisao-faixa" hidden>
-    <strong>Modo revisão.</strong> O contorno tracejado marca o que o cliente precisa confirmar antes de publicar.
   </div>
+  <div class="heroi__rolar" aria-hidden="true"><span></span></div>
+</section>
 
-  <script src="assets/js/legenda.js" defer></script>
-  <script src="assets/js/main.js?v=2" defer></script>
-  <script src="assets/js/fx.js?v=2" defer></script>
+<section class="secao secao--grafite secao--faixa vem-ai" aria-labelledby="vemai-titulo">
+  <svg class="pista" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-revelar>
+    <path class="pista__asfalto" d="M-60 470C220 440 420 330 640 250 860 170 1010 120 1290 70"/>
+    <path class="pista__faixa" d="M-60 470C220 440 420 330 640 250 860 170 1010 120 1290 70"/>
+  </svg>
+  <div class="envelope vem-ai__grade">
+    <div>
+      <p class="selo" data-revelar>VEM AÍ</p>
+      <h2 class="titulo" id="vemai-titulo" data-revelar>
+        <span class="titulo__entrada">Quem chegar primeiro</span>
+        <span class="titulo__destaque">vai ter novidade.</span>
+      </h2>
+    </div>
+    <div class="vem-ai__texto">
+      <p class="lead" data-revelar>Estamos preparando uma condição especial para os primeiros passageiros da DNAVe. Os detalhes saem em breve. Quem deixar o contato fica sabendo antes.</p>
+      <div data-revelar>
+        <a class="botao botao--primario botao--g" href="#cadastro">Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--grafite classes" id="classes" aria-labelledby="classes-titulo">
+  <div class="envelope">
+    <h2 class="titulo titulo--centro" id="classes-titulo" data-revelar>
+      <span class="titulo__entrada">Cada dia pede</span>
+      <span class="titulo__destaque"><span class="tarja">um jeito de viajar.</span></span>
+    </h2>
+    <div class="leque leque--classes" data-leque role="list">
+      <button class="leque__item ativo" type="button" role="listitem" aria-pressed="true">
+        <span class="leque__vitrine" aria-hidden="true"><img src="img/classes/economica.webp" alt="" width="780" height="539" loading="lazy"></span><svg class="leque__traco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="flare-c1" gradientUnits="userSpaceOnUse" x1="3.68" y1="99.67" x2="97.08" y2="50.78"><stop offset=".03" stop-color="#E99E09" stop-opacity="0"/><stop offset=".16" stop-color="#F6B83A" stop-opacity=".75"/><stop offset=".3" stop-color="#FFE9BF"/><stop offset=".38" stop-color="#fff"/><stop offset=".47" stop-color="#FFE2A8"/><stop offset=".62" stop-color="#F6B83A" stop-opacity=".6"/><stop offset=".8" stop-color="#E99E09" stop-opacity="0"/></linearGradient><radialGradient id="flare-c1-p"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FFE2A8" stop-opacity=".6"/><stop offset="1" stop-color="#E99E09" stop-opacity="0"/></radialGradient></defs><polygon class="traco__aro" points="0.11,97.78 0.54,98.67 1.41,99.45 2.16,99.78 3.68,99.67 97.08,50.78 98.59,49.45 99.57,47.67 99.78,46.90 99.89,44.57 99.14,42.24 97.62,40.47 96.54,39.80 3.35,0.11 2.16,0.11 1.19,0.55 0.54,1.22 0.11,2.11 0.11,3.99 18.81,43.57 19.35,45.12 19.78,47.34 19.78,50.67 19.35,52.88 18.59,54.99 0.32,95.34 0.00,96.34" pathLength="1"/><line class="traco__flare" x1="3.68" y1="99.67" x2="97.08" y2="50.78" stroke="url(#flare-c1)"/><ellipse class="traco__ponto" cx="38" cy="81.7" rx="4.2" ry="3.9" fill="url(#flare-c1-p)"/></svg>
+        <span class="leque__icone"><svg class="ic"><use href="#i-carro"/></svg></span>
+        <span class="leque__nome">Classe<br class="quebra"> Econômica<small class="leque__desc">A classe mais em conta da DNAVe, para o dia a dia.</small></span>
+      </button>
+      <button class="leque__item" type="button" role="listitem" aria-pressed="false">
+        <span class="leque__vitrine" aria-hidden="true"><img src="img/classes/conforto.webp" alt="" width="780" height="539" loading="lazy"></span><svg class="leque__traco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="flare-c2" gradientUnits="userSpaceOnUse" x1="3.68" y1="99.67" x2="97.08" y2="50.78"><stop offset=".03" stop-color="#E99E09" stop-opacity="0"/><stop offset=".16" stop-color="#F6B83A" stop-opacity=".75"/><stop offset=".3" stop-color="#FFE9BF"/><stop offset=".38" stop-color="#fff"/><stop offset=".47" stop-color="#FFE2A8"/><stop offset=".62" stop-color="#F6B83A" stop-opacity=".6"/><stop offset=".8" stop-color="#E99E09" stop-opacity="0"/></linearGradient><radialGradient id="flare-c2-p"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FFE2A8" stop-opacity=".6"/><stop offset="1" stop-color="#E99E09" stop-opacity="0"/></radialGradient></defs><polygon class="traco__aro" points="0.11,97.78 0.54,98.67 1.41,99.45 2.16,99.78 3.68,99.67 97.08,50.78 98.59,49.45 99.57,47.67 99.78,46.90 99.89,44.57 99.14,42.24 97.62,40.47 96.54,39.80 3.35,0.11 2.16,0.11 1.19,0.55 0.54,1.22 0.11,2.11 0.11,3.99 18.81,43.57 19.35,45.12 19.78,47.34 19.78,50.67 19.35,52.88 18.59,54.99 0.32,95.34 0.00,96.34" pathLength="1"/><line class="traco__flare" x1="3.68" y1="99.67" x2="97.08" y2="50.78" stroke="url(#flare-c2)"/><ellipse class="traco__ponto" cx="38" cy="81.7" rx="4.2" ry="3.9" fill="url(#flare-c2-p)"/></svg>
+        <span class="leque__icone"><svg class="ic"><use href="#i-poltrona"/></svg></span>
+        <span class="leque__nome">Conforto<br class="quebra"> Plus<small class="leque__desc">Mais conforto quando você quer ir tranquilo.</small></span>
+      </button>
+      <button class="leque__item" type="button" role="listitem" aria-pressed="false">
+        <span class="leque__vitrine" aria-hidden="true"><img src="img/classes/primeira.webp" alt="" width="780" height="539" loading="lazy"></span><svg class="leque__traco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="flare-c3" gradientUnits="userSpaceOnUse" x1="3.68" y1="99.67" x2="97.08" y2="50.78"><stop offset=".03" stop-color="#E99E09" stop-opacity="0"/><stop offset=".16" stop-color="#F6B83A" stop-opacity=".75"/><stop offset=".3" stop-color="#FFE9BF"/><stop offset=".38" stop-color="#fff"/><stop offset=".47" stop-color="#FFE2A8"/><stop offset=".62" stop-color="#F6B83A" stop-opacity=".6"/><stop offset=".8" stop-color="#E99E09" stop-opacity="0"/></linearGradient><radialGradient id="flare-c3-p"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FFE2A8" stop-opacity=".6"/><stop offset="1" stop-color="#E99E09" stop-opacity="0"/></radialGradient></defs><polygon class="traco__aro" points="0.11,97.78 0.54,98.67 1.41,99.45 2.16,99.78 3.68,99.67 97.08,50.78 98.59,49.45 99.57,47.67 99.78,46.90 99.89,44.57 99.14,42.24 97.62,40.47 96.54,39.80 3.35,0.11 2.16,0.11 1.19,0.55 0.54,1.22 0.11,2.11 0.11,3.99 18.81,43.57 19.35,45.12 19.78,47.34 19.78,50.67 19.35,52.88 18.59,54.99 0.32,95.34 0.00,96.34" pathLength="1"/><line class="traco__flare" x1="3.68" y1="99.67" x2="97.08" y2="50.78" stroke="url(#flare-c3)"/><ellipse class="traco__ponto" cx="38" cy="81.7" rx="4.2" ry="3.9" fill="url(#flare-c3-p)"/></svg>
+        <span class="leque__icone"><svg class="ic"><use href="#i-coroa"/></svg></span>
+        <span class="leque__nome">Primeira<br class="quebra"> Classe<small class="leque__desc">Carros executivos para quando a ocasião pede.</small></span>
+      </button>
+    </div>
+    <p class="fecho-secao" data-revelar>E em toda classe você ainda escolhe como quer ser atendido.</p>
+  </div>
+</section>
+
+<section class="secao secao--grafite jeitos-secao" id="personalizacoes" aria-labelledby="jeitos-titulo">
+  <div class="rota-deco" data-rota="1,.13 .9,.13 .9,.26 .8,.26" data-rota-seta aria-hidden="true"></div>
+  <div class="envelope">
+    <div class="jeitos" data-ciclo="4200">
+      <div class="jeitos__texto">
+        <h2 class="titulo" id="jeitos-titulo" data-revelar>
+          <span class="titulo__entrada">Escolha como quer</span>
+          <span class="titulo__destaque">ser atendido.</span>
+        </h2>
+        <div class="chips" role="tablist" aria-label="Personalizações" data-revelar>
+          <button class="chip ativo" type="button" role="tab" id="aba-mulheres" aria-selected="true" aria-controls="jeito-mulheres" data-ciclo-item>Mulheres</button>
+          <button class="chip" type="button" role="tab" id="aba-rainbow" aria-selected="false" aria-controls="jeito-rainbow" tabindex="-1" data-ciclo-item>Rainbow</button>
+          <button class="chip" type="button" role="tab" id="aba-pet" aria-selected="false" aria-controls="jeito-pet" tabindex="-1" data-ciclo-item>Sou Pet</button>
+          <button class="chip" type="button" role="tab" id="aba-mobilidade" aria-selected="false" aria-controls="jeito-mobilidade" tabindex="-1" data-ciclo-item>Mobilidade reduzida</button>
+          <button class="chip" type="button" role="tab" id="aba-neuro" aria-selected="false" aria-controls="jeito-neuro" tabindex="-1" data-ciclo-item>Neurodivergente</button>
+        </div>
+        <p class="jeitos__fecho" data-revelar>E muito mais, direto no app.</p>
+      </div>
+
+      <div class="jeitos__palco" data-revelar>
+        <article class="jeito" id="jeito-mulheres" role="tabpanel" aria-labelledby="aba-mulheres">
+          <img src="img/opcoes/mulheres.webp" alt="Mulher ao volante sorrindo" width="1600" height="1000" loading="lazy">
+          <div class="jeito__texto"><h3>Mulheres</h3><p>Prefere uma motorista mulher? É só ativar.</p></div>
+        </article>
+        <article class="jeito" id="jeito-rainbow" role="tabpanel" aria-labelledby="aba-rainbow" hidden>
+          <img src="img/opcoes/rainbow.webp" alt="Dois passageiros conversando e sorrindo no banco de trás" width="1600" height="1000" loading="lazy">
+          <div class="jeito__texto"><h3>Rainbow</h3><p>Atendimento preparado para a comunidade LGBTQIA+.</p></div>
+        </article>
+        <article class="jeito" id="jeito-pet" role="tabpanel" aria-labelledby="aba-pet" hidden>
+          <img src="img/opcoes/pet.webp" alt="Passageira com seu cachorro dentro do carro" width="1600" height="1000" loading="lazy">
+          <div class="jeito__texto"><h3>Sou Pet</h3><p>Seu pet vai junto, e o motorista já sabe antes de chegar.</p></div>
+        </article>
+        <article class="jeito" id="jeito-mobilidade" role="tabpanel" aria-labelledby="aba-mobilidade" hidden>
+          <img src="img/opcoes/mobilidade-reduzida.webp" alt="Mulher sorrindo em sua cadeira de rodas, num jardim ensolarado" width="1600" height="1000" loading="lazy">
+          <div class="jeito__texto"><h3>Mobilidade reduzida</h3><p>Motorista avisado do que você precisa para embarcar.</p></div>
+        </article>
+        <article class="jeito" id="jeito-neuro" role="tabpanel" aria-labelledby="aba-neuro" hidden>
+          <img src="img/opcoes/neurodivergente.webp" alt="Passageiro de fones de ouvido, tranquilo, olhando pela janela do carro" width="1600" height="1000" loading="lazy">
+          <div class="jeito__texto"><h3>Neurodivergente</h3><p>Uma viagem no seu ritmo, com menos estímulo e mais previsibilidade.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--papel cidade" id="explorar" aria-labelledby="cidade-titulo">
+  <div class="envelope cidade__grade">
+    <div class="cidade__texto">
+      <h2 class="titulo" id="cidade-titulo" data-revelar>
+        <span class="titulo__entrada">Quanto mais você viaja,</span>
+        <span class="titulo__destaque"><span class="tarja">mais a cidade fica sua.</span></span>
+      </h2>
+      <ul class="pontos">
+        <li data-revelar><span class="icone-bola"><svg class="ic"><use href="#i-bussola"/></svg></span><div><h3>Aba Explorar</h3><p>Não sabe para onde ir? A aba Explorar mostra lugares da sua cidade para comer, passear e conhecer.</p></div></li>
+        <li data-revelar><span class="icone-bola"><svg class="ic"><use href="#i-coracao"/></svg></span><div><h3>Motoristas favoritos</h3><p>Gostou do motorista? Favorite e chame de novo nas próximas viagens.</p></div></li>
+        <li data-revelar><span class="icone-bola"><svg class="ic"><use href="#i-medalha"/></svg></span><div><h3>Milhas</h3><p>Cada viagem rende milhas para usar nas próximas.</p></div></li>
+        <li data-revelar><span class="icone-bola"><svg class="ic"><use href="#i-pino"/></svg></span><div><h3>Fila Expressa</h3><p>Em pontos sinalizados, você pega o PIN e embarca no próximo carro da fila.</p></div></li>
+      </ul>
+    </div>
+
+    <figure class="cidade__visual" data-revelar>
+      <img class="cidade__foto" src="img/fotos/amigos-noite.webp" alt="Grupo de amigos se divertindo num lugar cheio, à noite" width="1600" height="893" loading="lazy">
+      <div class="cidade__celular aparelho">
+        <div class="celular celular--mockup celular--reto"><span class="mockup__ilha"></span>
+          <div class="tela" role="img" aria-label="Tela da aba Explorar do app DNAVe, com lugares por perto: pontos turísticos, restaurantes e cafés">
+            <div class="tela__in tela__in--lista" aria-hidden="true">
+              <div class="tl-hora"><b>9:41</b><i></i></div>
+              <div class="tl-barra"><span class="tl-redondo"><svg class="ic"><use href="#i-voltar"/></svg></span><b>Explorar</b><span class="tl-redondo tl-redondo--nu"><svg class="ic"><use href="#i-busca"/></svg></span></div>
+              <div class="tl-filtros"><span class="ativo">Pontos turísticos</span><span>Restaurantes</span><span>Cafés</span></div>
+              <div class="tl-destaque"><img src="img/lugares/teatro.webp" alt="" width="240" height="240" loading="lazy"><span><b>Teatro histórico</b><small><em>★ 4,8</em> · Ponto turístico · 1,2 km</small></span></div>
+              <p class="tl-secao">Também por perto</p>
+              <ul class="tl-lugares">
+                <li><img src="img/lugares/peixe.webp" alt="" width="240" height="240" loading="lazy"><span><b>Restaurante regional</b><em>★ 4,7</em><small>Restaurante · 2,3 km</small><i>Aberto</i></span></li>
+                <li><img src="img/lugares/acai.webp" alt="" width="240" height="240" loading="lazy"><span><b>Café da praça</b><em>★ 4,6</em><small>Café · 850 m</small><i>Aberto</i></span></li>
+                <li><img src="img/lugares/compras.webp" alt="" width="240" height="240" loading="lazy"><span><b>Centro de compras</b><em>★ 4,5</em><small>Compras · 3,1 km</small><i>Aberto</i></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="legenda">Tela ilustrativa do app. Lugares e notas de exemplo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="secao secao--grafite seguranca" id="seguranca" aria-labelledby="seguranca-titulo">
+  <div class="envelope">
+    <div class="seguranca__grade">
+      <div class="seguranca__texto">
+        <h2 class="titulo" id="seguranca-titulo" data-revelar>
+          <span class="titulo__entrada">Você embarca.</span>
+          <span class="titulo__destaque">A gente acompanha.</span>
+        </h2>
+        <p class="lead" data-revelar>Cada viagem vai ter recursos para você chegar bem e avisar quem importa.</p>
+        <ol class="trajeto trajeto--vertical" data-trajeto data-revelar>
+          <li>
+            <span class="trajeto__ponto"><svg class="ic"><use href="#i-codigo"/></svg></span>
+            <h3>PIN de embarque</h3>
+            <p>Você confirma o PIN com o motorista e só entra no carro certo.</p>
+          </li>
+          <li>
+            <span class="trajeto__ponto"><svg class="ic"><use href="#i-sirene"/></svg></span>
+            <h3>SOS</h3>
+            <p>Um toque durante a viagem para pedir ajuda.</p>
+          </li>
+          <li>
+            <span class="trajeto__ponto"><svg class="ic"><use href="#i-usuarios"/></svg></span>
+            <h3>Contatos de confiança</h3>
+            <p>Quem você escolher acompanha sua viagem.</p>
+          </li>
+          <li>
+            <span class="trajeto__ponto"><svg class="ic"><use href="#i-estrela"/></svg></span>
+            <h3>Avaliação</h3>
+            <p>Você avalia o motorista e o carro ao fim de cada viagem.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sos" data-revelar aria-hidden="true">
+        <div class="sos__mapa mapa-fundo"></div>
+        <svg class="sos__linhas" viewBox="0 0 520 560" preserveAspectRatio="none">
+          <path class="sos__trajeto" d="M40 540C88 478 104 432 150 400 222 350 318 352 330 262 340 190 262 150 250 60"/>
+          <path class="sos__pista" d="M150 400C240 392 300 330 352 268 392 220 418 170 420 112" pathLength="1"/>
+        </svg>
+        <span class="sos__botao">SOS</span>
+        <span class="sos__rotulo sos__rotulo--botao">Um toque</span>
+        <span class="sos__ponto"><svg class="ic"><use href="#i-chat"/></svg></span>
+        <span class="sos__rotulo sos__rotulo--ponto">Atendimento</span>
+        <div class="vidro codigo sos__pin">
+          <span class="codigo__rotulo">PIN de embarque</span>
+          <span class="codigo__digitos"><b>2</b><b>0</b><b>3</b><b class="ativo">4</b></span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="pontos pontos--par rede">
+      <li data-revelar><span class="icone-bola icone-bola--escuro"><svg class="ic"><use href="#i-chat"/></svg></span><div><h3>Chat entre motoristas</h3><p>Os motoristas conversam entre si direto no app.</p></div></li>
+      <li data-revelar><span class="icone-bola icone-bola--escuro"><svg class="ic"><use href="#i-escudo"/></svg></span><div><h3>Central de segurança <span class="etiqueta">previsto</span></h3><p>Uma central onde a Secretaria de Segurança Pública (SSP) sabe quem está viajando, seja passageiro ou motorista.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao--noite secao--faixa faixas" aria-label="Clube DNAVe Torcedor e Motoristas Fundadores">
+  <div class="envelope faixas__grade">
+    <article class="faixa" data-revelar>
+      <img class="faixa__foto" src="img/fotos/torcedores-carro.webp" alt="Dois torcedores comemorando no banco de trás, com camisas laranja da DNAVe" width="1600" height="905" loading="lazy">
+      <div class="faixa__texto">
+        <p class="sobretitulo"><svg class="ic"><use href="#i-trofeu"/></svg> CLUBE DNAVe TORCEDOR</p>
+        <h2 class="faixa__titulo">Você viaja.<br> Seu time ganha.</h2>
+        <p>Escolha seu time no app e cada viagem ajuda o clube. Você não paga nada a mais.</p>
+        <a class="botao botao--primario" href="torcedor.html">Conhecer o Clube DNAVe Torcedor <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+      </div>
+    </article>
+    <article class="faixa" data-revelar>
+      <img class="faixa__foto faixa__foto--piloto" src="img/motorista-heroi.webp" alt="Motorista sorrindo ao volante, com camisa amarela" width="2000" height="1333" loading="lazy">
+      <div class="faixa__texto">
+        <p class="sobretitulo"><svg class="ic"><use href="#i-volante"/></svg> MOTORISTAS FUNDADORES</p>
+        <h2 class="faixa__titulo">Dirige por app?<br> Aqui você escolhe as viagens.</h2>
+        <p>A primeira turma de Motoristas Fundadores da DNAVe está se formando.</p>
+        <a class="botao botao--primario" href="motorista.html">Quero ser Motorista Fundador <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="secao secao--papel cadastro" id="cadastro" aria-labelledby="cadastro-titulo">
+  <div class="envelope cadastro__grade">
+    <div class="cadastro__lado">
+      <h2 class="titulo" id="cadastro-titulo" data-revelar>
+        <span class="titulo__entrada">Vamos de</span>
+        <span class="titulo__destaque"><span class="tarja">DNAVe?</span></span>
+      </h2>
+      <p class="lead" data-revelar>Deixe seu contato e a gente te avisa primeiro quando a DNAVe chegar.</p>
+      <ul class="lista-check" data-revelar>
+        <li><span class="check"><svg class="ic"><use href="#i-check"/></svg></span>Nome e WhatsApp já bastam.</li>
+        <li><span class="check"><svg class="ic"><use href="#i-check"/></svg></span>Você escolhe se quer receber ofertas.</li>
+      </ul>
+    </div>
+
+    <div class="formulario-caixa" data-revelar>
+      <form class="formulario" id="form-aviso" novalidate data-form data-endpoint="">
+        <p class="formulario__modo" data-modo>Formulário em modo de visualização. Os cadastros abrem quando o Aviso de Privacidade for publicado.</p>
+        <fieldset class="grupo">
+          <legend class="vh">Seus dados</legend>
+          <div class="campo campo--largo">
+            <label for="a-nome">Nome <abbr title="obrigatório">*</abbr></label>
+            <input id="a-nome" name="nome" type="text" autocomplete="name" required data-msg="Informe seu nome.">
+            <p class="campo__erro" data-erro></p>
+          </div>
+          <div class="campo">
+            <label for="a-whats">WhatsApp com DDD <abbr title="obrigatório">*</abbr></label>
+            <input id="a-whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" required data-mascara="telefone" data-msg="Informe um WhatsApp com DDD.">
+            <p class="campo__erro" data-erro></p>
+          </div>
+          <div class="campo">
+            <label for="a-email">E-mail <span class="opcional">(opcional)</span></label>
+            <input id="a-email" name="email" type="email" autocomplete="email" inputmode="email" data-msg="Confira o e-mail.">
+            <p class="campo__erro" data-erro></p>
+          </div>
+          <div class="campo campo--largo" id="time">
+            <label for="a-time">Seu time do coração <span class="opcional">(opcional)</span></label>
+            <input id="a-time" name="time" type="text" autocomplete="off" placeholder="Ex.: o time da sua cidade">
+          </div>
+        </fieldset>
+        <fieldset class="grupo grupo--privacidade">
+          <legend class="vh">Privacidade</legend>
+          <div class="campo campo--largo">
+            <label class="marcar"><input type="checkbox" id="a-ciente" name="ciente_privacidade" required data-msg="Confirme que leu o Aviso de Privacidade."><span class="marcar__caixa"><svg class="ic"><use href="#i-check"/></svg></span><span>Li o <a href="privacidade.html">Aviso de Privacidade</a> e quero receber o aviso de lançamento da DNAVe.</span></label>
+            <p class="campo__erro" data-erro></p>
+          </div>
+          <label class="marcar"><input type="checkbox" id="a-ofertas" name="aceita_ofertas"><span class="marcar__caixa"><svg class="ic"><use href="#i-check"/></svg></span><span>Quero receber também novidades e ofertas por WhatsApp e e-mail.</span></label>
+        </fieldset>
+        <div class="formulario__nav">
+          <button class="botao botao--primario botao--g" type="submit">Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></button>
+        </div>
+        <p class="formulario__aviso" role="alert" data-aviso hidden></p>
+      </form>
+
+      <div class="sucesso" data-sucesso hidden tabindex="-1">
+        <span class="sucesso__icone"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3>Pronto, <span data-nome>você</span>.</h3>
+        <p>Você vai saber antes de todo mundo quando a DNAVe chegar.</p>
+        <p class="sucesso__modo" data-modo-nota>Modo de visualização: seus dados não foram enviados nem guardados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--grafite duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+  <div class="envelope duvidas__grade">
+    <div class="duvidas__lado">
+      <h2 class="titulo duvidas__titulo" id="duvidas-titulo" data-revelar>
+        <span class="titulo__entrada">Perguntas</span>
+        <span class="titulo__destaque"><span class="tarja">frequentes</span></span>
+      </h2>
+      <div class="duvidas__arte" aria-hidden="true" data-revelar>
+        <svg class="duvidas__seta" viewBox="-30 -30 985 962"><path d="M0 0 925 410 0 902 200 435Z"/></svg>
+        <svg class="duvidas__seta duvidas__seta--brilho" viewBox="-30 -30 985 962"><path d="M0 0 925 410 0 902 200 435Z"/></svg>
+        <span class="duvidas__interrogacao duvidas__rotulo">Perguntas<br>frequentes</span>
+        <svg class="confete confete--1"><use href="#seta-simbolo"/></svg>
+        <svg class="confete confete--2"><use href="#seta-simbolo"/></svg>
+        <svg class="confete confete--3"><use href="#seta-simbolo"/></svg>
+      </div>
+    </div>
+    <div class="sanfona">
+      <details data-revelar open><summary>O que é a DNAVe?<span class="sanfona__mais"><svg class="ic"><use href="#i-mais"/></svg></span></summary><p>Um app de mobilidade que aproxima você do motorista. Você escolhe a classe, personaliza o atendimento e favorita quem te levou bem.</p></details>
+      <details data-revelar><summary>Quando a DNAVe começa?<span class="sanfona__mais"><svg class="ic"><use href="#i-mais"/></svg></span></summary><p>A DNAVe começa por Manaus, em breve. Deixe seu contato e a gente te avisa.</p></details>
+      <details data-revelar><summary>Vai ter alguma vantagem para quem se cadastrar agora?<span class="sanfona__mais"><svg class="ic"><use href="#i-mais"/></svg></span></summary><p>Vem aí. Os detalhes saem em breve, e quem deixar o contato fica sabendo primeiro.</p></details>
+      <details data-revelar><summary>Quanto custa uma viagem?<span class="sanfona__mais"><svg class="ic"><use href="#i-mais"/></svg></span></summary><p>Você vê o valor no app antes de confirmar, e ele muda conforme a classe.</p></details>
+      <details data-revelar><summary>Como funciona o Clube DNAVe Torcedor?<span class="sanfona__mais"><svg class="ic"><use href="#i-mais"/></svg></span></summary><p>Você escolhe seu time no app e cada viagem ajuda o clube. A DNAVe paga a parte do clube. <a href="torcedor.html">Conheça o Clube DNAVe Torcedor</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--ambar secao--faixa fecho" aria-labelledby="fecho-titulo">
+  <svg class="fecho__seta" aria-hidden="true"><use href="#seta-dnave"/></svg>
+  <div class="envelope fecho__grade">
+    <h2 class="fecho__titulo" id="fecho-titulo" data-revelar>Vamos de DNAVe.</h2>
+    <div data-revelar>
+      <a class="botao botao--escuro botao--g" href="#cadastro">Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="envelope rodape__colunas">
+    <div class="rodape__marca">
+      <img src="img/logo/dnave-r-branco.svg" alt="DNAVe Mobilidade Urbana" width="150" height="40" loading="lazy">
+      <p>Vamos de DNAVe.</p>
+    </div>
+    <nav class="rodape__coluna" aria-label="Passageiro">
+      <h2>PASSAGEIRO</h2>
+      <a href="index.html#classes">Classes</a>
+      <a href="index.html#personalizacoes">Personalizações</a>
+      <a href="index.html#seguranca">Segurança</a>
+      <a href="index.html#duvidas">Perguntas frequentes</a>
+    </nav>
+    <nav class="rodape__coluna" aria-label="DNAVe">
+      <h2>DNAVe</h2>
+      <a href="motorista.html">Seja Motorista Fundador</a>
+      <a href="motorista.html#academy">DNAVe Academy</a>
+      <a href="torcedor.html">Clube Torcedor</a>
+      <a href="cidades.html">Para cidades</a>
+      <a href="anuncie.html">Anuncie</a>
+    </nav>
+    <nav class="rodape__coluna" aria-label="Legal">
+      <h2>LEGAL</h2>
+      <a href="privacidade.html">Aviso de Privacidade</a>
+      <a href="termos.html">Termos de uso do site</a>
+    </nav>
+  </div>
+  <div class="envelope rodape__base">
+    <p>© 2026 DNAVe. Todos os direitos reservados.</p>
+    <a class="rodape__insta" href="https://www.instagram.com/vamosdnave/" target="_blank" rel="noopener">
+      <svg class="ic"><use href="#i-instagram"/></svg>
+      <span><span class="vh">Instagram: </span>@vamosdnave</span>
+    </a>
+  </div>
+</footer>
+
+<div class="cta-fixo" data-cta-fixo aria-hidden="true">
+  <a class="botao botao--primario botao--cheio" href="#cadastro" tabindex="-1">Quero ser avisado <span class="botao__seta"><svg class="ic"><use href="#i-seta"/></svg></span></a>
+</div>
+
+<script src="js/app.js" defer></script>
+<script src="js/site.js" defer></script>
+
 </body>
 </html>
